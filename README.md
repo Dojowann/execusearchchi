@@ -1,6 +1,3 @@
 # ExecuSearch of Chicago
 
-GitHub Pages root-file version.
-
-Upload `index.html` and all `photo-*.png` files to the root of the repository.
-This version uses root-relative local paths like `photo-04.png`, not `assets/photo-04.png`.
+Serve index.html alongside site.css, site.js and images/. The original six hash routes remain available. The contact page opens a draft in the visitor’s email client or copies the message. Job listings and applications are hosted by iCIMS.
