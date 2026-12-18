@@ -46,3 +46,20 @@ if (form) {
     }
   });
 }
+
+document.querySelectorAll('.roles').forEach(section => {
+  const buttons = section.querySelectorAll('.choices button');
+  function select(active) {
+    buttons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button === active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== active;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  select(buttons[0]);
+});
+if (form) {
+  const role = new URLSearchParams(location.search).get('role');
+  const names = new Map([['field','territory sales'],['accounts','key accounts'],['leaders','sales leadership']]);
+  if (names.has(role) && !form.elements.message.value) form.elements.message.value = 'I’d like to discuss a search for ' + names.get(role) + '. ';
+}
